@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArcNews</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .topic-ai       { background: #e0f2fe; color: #0369a1; }
+    .topic-climate  { background: #dcfce7; color: #15803d; }
+    .topic-economy  { background: #fef9c3; color: #92400e; }
+    .topic-geopolitics { background: #f3e8ff; color: #7e22ce; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- Masthead -->
+  <header class="border-b-4 border-black py-6 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-gray-500 mb-1">
+        <%= new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %>
+      </p>
+      <h1 class="font-serif text-6xl md:text-7xl font-bold tracking-tight">ArcNews</h1>
+      <p class="text-xs text-gray-400 mt-1 uppercase tracking-widest">Independent journalism powered by Circle Nanopayments</p>
+    </div>
+    <nav class="max-w-6xl mx-auto mt-4 flex justify-center gap-8 text-xs uppercase tracking-widest text-gray-500 border-t border-gray-200 pt-3">
+      <a href="/?topic=ai" class="hover:text-black transition-colors">AI</a>
+      <a href="/?topic=climate" class="hover:text-black transition-colors">Climate</a>
+      <a href="/?topic=economy" class="hover:text-black transition-colors">Economy</a>
+      <a href="/?topic=geopolitics" class="hover:text-black transition-colors">Geopolitics</a>
+      <a href="/?topic=" class="hover:text-black transition-colors">All</a>
+    </nav>
+  </header>
+
+  <!-- Article Grid -->
+  <main class="max-w-6xl mx-auto px-6 md:px-12 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% articles.forEach(function(article) { %>
+      <article class="border-b border-gray-200 pb-8 flex flex-col">
+        <!-- Topic + Price Badge row -->
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-medium uppercase tracking-wider px-2 py-0.5 rounded topic-<%= article.topic %>">
+            <%= article.topic %>
+          </span>
+          <% if (article.is_paid) { %>
+          <span class="text-xs font-medium bg-black text-white px-2 py-0.5 rounded">
+            $<%= article.price_usdc.toFixed(3) %> USDC
+          </span>
+          <% } else { %>
+          <span class="text-xs font-medium bg-green-100 text-green-800 px-2 py-0.5 rounded">
+            Free
+          </span>
+          <% } %>
+        </div>
+
+        <!-- Headline -->
+        <h2 class="font-serif text-xl font-bold leading-snug mb-2">
+          <a href="/articles/<%= article.id %>" class="hover:underline">
+            <%= article.title %>
+          </a>
+        </h2>
+
+        <!-- Byline -->
+        <p class="text-xs text-gray-400 mb-3">
+          By <%= article.author %> &middot; <%= new Date(article.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %>
+        </p>
+
+        <!-- Teaser -->
+        <p class="text-sm text-gray-600 leading-relaxed flex-1">
+          <%= article.teaser.split('.')[0] + '.' %>
+        </p>
+
+        <!-- Read link -->
+        <a href="/articles/<%= article.id %>" class="mt-4 inline-block text-xs uppercase tracking-widest font-medium text-black border-b border-black hover:border-gray-400 hover:text-gray-600 transition-colors self-start">
+          Read article &rarr;
+        </a>
+      </article>
+      <% }); %>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 mt-12 py-8 px-6 text-center">
+    <p class="text-xs text-gray-400">
+      ArcNews &mdash; Demo publication for the Agentic Economy on Arc hackathon &middot;
+      Payments settled via <span class="font-medium text-gray-600">Circle Nanopayments on Arc testnet</span>
+    </p>
+    <p class="text-xs text-gray-300 mt-1">
+      API: <code>/articles</code> &middot; <code>/articles/:id/full</code> &middot; <code>/stats</code>
+    </p>
+  </footer>
+
+</body>
+</html>
