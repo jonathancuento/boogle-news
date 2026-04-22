@@ -57,7 +57,7 @@ app.use((_req, res) => {
 // ---------------------------------------------------------------------------
 const PORT = parseInt(process.env.PORT ?? '3000', 10);
 app.listen(PORT, () => {
-  console.log(`ArcNews running on http://localhost:${PORT}`);
+  console.log(`booglenews running on http://localhost:${PORT}`);
   console.log(`  Articles: ${articles.length} (${articles.filter((a) => a.is_paid).length} paid)`);
   console.log(`  Network:  ${process.env.NETWORK ?? 'base-sepolia (default)'}`);
   console.log(`  Wallet:   ${process.env.RECIPIENT_WALLET ?? '(not set)'}`);

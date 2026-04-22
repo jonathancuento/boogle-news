@@ -1,5 +1,5 @@
 {
-  "name": "arcnews",
+  "name": "booglenews",
   "version": "1.0.0",
   "description": "Mock news publisher with x402 paywalls on Arc blockchain",
   "main": "dist/index.js",

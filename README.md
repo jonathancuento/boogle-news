@@ -1,4 +1,4 @@
-# ArcNews
+# BoogleNews
 
 A mock news publisher with per-article x402 micropayment paywalls, built for the **Agentic Economy on Arc** hackathon by Circle (lablab.ai).
 
@@ -29,7 +29,7 @@ npm run dev
 | Variable | Required | Description |
 |---|---|---|
 | `PORT` | No | HTTP port (default `3000`) |
-| `BASE_URL` | Yes | Public URL of this server (e.g. `https://arcnews.up.railway.app`) |
+| `BASE_URL` | Yes | Public URL of this server (e.g. `https://booglenews.up.railway.app`) |
 | `NETWORK` | Yes | x402 network identifier (e.g. `arc-testnet`) |
 | `RECIPIENT_WALLET` | Yes | Your wallet address that receives USDC payments |
 | `USDC_CONTRACT_ADDRESS` | Yes | USDC ERC-20 contract address on Arc testnet |
@@ -74,7 +74,7 @@ Returns the full article body.
     "scheme": "exact",
     "network": "arc-testnet",
     "maxAmountRequired": "3000",
-    "resource": "https://arcnews.example.com/articles/ai-001/full",
+    "resource": "https://booglenews.example.com/articles/ai-001/full",
     "description": "Unlock full article: ...",
     "mimeType": "application/json",
     "payTo": "0x...",
@@ -138,8 +138,8 @@ Push to GitHub, create a new Web Service pointing to this repo, set the environm
 ### Docker (manual)
 
 ```bash
-docker build -t arcnews .
-docker run -p 3000:3000 --env-file .env arcnews
+docker build -t booglenews .
+docker run -p 3000:3000 --env-file .env booglenews
 ```
 
 ---
@@ -147,7 +147,7 @@ docker run -p 3000:3000 --env-file .env arcnews
 ## Project structure
 
 ```
-arcnews/
+booglenews/
 ├── src/
 │   ├── index.ts              # Express server entrypoint
 │   ├── types.ts              # TypeScript interfaces
